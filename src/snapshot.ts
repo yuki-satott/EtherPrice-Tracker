@@ -3,8 +3,14 @@ import dayjs from "dayjs";
 import { promises as fs } from "fs";
 import path from "path";
 import fetch from "node-fetch";
+import {
+  API_ENDPOINTS,
+  DEFAULT_CONFIDENCE,
+  DEFAULT_SOURCE,
+  HISTORY_FILE
+} from "./config";
 
-const HISTORY_PATH = path.join("data", "history.json");
+const HISTORY_PATH = path.resolve(HISTORY_FILE);
 
 interface Snapshot {
   price: number;
@@ -14,7 +20,7 @@ interface Snapshot {
 }
 
 async function fetchLatestPrice(): Promise<number> {
-  const response = await fetch("https://api.coincap.io/v2/assets/ethereum");
+  const response = await fetch(API_ENDPOINTS.ethereum);
   const payload = (await response.json()) as { data?: { priceUsd?: string } };
   const priceValue = payload.data?.priceUsd;
   if (!priceValue) {
@@ -45,8 +51,8 @@ export async function recordSnapshot(): Promise<void> {
   const snapshot: Snapshot = {
     price,
     recordedAt,
-    source: "CoinCap",
-    confidence: "medium"
+    source: DEFAULT_SOURCE,
+    confidence: DEFAULT_CONFIDENCE
   };
   await persistSnapshot(snapshot);
   console.log(chalk.green(`Saved ${snapshot.price.toFixed(2)} at ${snapshot.recordedAt}`));
