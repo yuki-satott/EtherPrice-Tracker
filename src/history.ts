@@ -2,6 +2,7 @@ import chalk from "chalk";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import { readSnapshots } from "./snapshot";
+import { formatSnapshotLine } from "./format";
 
 dayjs.extend(relativeTime);
 
@@ -16,8 +17,6 @@ export async function showHistory(): Promise<void> {
   console.log(chalk.blueBright("Recent EtherPulse captures:"));
   recent.forEach((snapshot) => {
     const delta = dayjs(snapshot.recordedAt).fromNow();
-    console.log(
-      chalk.white(`· ${snapshot.price.toFixed(2)} USD @ ${snapshot.recordedAt} (${delta})`)
-    );
+    console.log(formatSnapshotLine(snapshot, delta));
   });
 }

@@ -9,15 +9,9 @@ import {
   DEFAULT_SOURCE,
   HISTORY_FILE
 } from "./config";
+import { Snapshot } from "./types";
 
 const HISTORY_PATH = path.resolve(HISTORY_FILE);
-
-interface Snapshot {
-  price: number;
-  recordedAt: string;
-  source: string;
-  confidence: string;
-}
 
 async function fetchLatestPrice(): Promise<number> {
   const response = await fetch(API_ENDPOINTS.ethereum);
