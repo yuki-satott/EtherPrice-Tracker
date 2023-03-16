@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node --loader ts-node/esm src/index.ts",
     "record": "node --loader ts-node/esm src/index.ts --record",
-    "history": "node --loader ts-node/esm src/index.ts --history"
+    "history": "node --loader ts-node/esm src/index.ts --history",
+    "test": "node --loader ts-node/esm tests/format.test.ts"
   },
   "dependencies": {
     "chalk": "^5.0.0",
