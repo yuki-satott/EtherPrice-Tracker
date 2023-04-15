@@ -1,0 +1,14 @@
+# Mac artifacts
+.DS_Store
+
+# Node artifacts
+node_modules/
+dist/
+
+# Logs and temporary files
+npm-debug.log
+*.log
+.env
+
+# Project guidance
+AGENTS.md
