@@ -9,3 +9,9 @@ EtherPulse Tracker is a lightweight personal utility that records Ether price sn
 
 ## Why it exists
 Personal projects should feel like a side task between meals and meetings. EtherPulse takes a similar approach: incremental features, simple scripts, and just enough logging to feel like a journaling bot for crypto curiosity.
+
+## Workflow
+
+- Run `npm run record` during downtime to fetch the latest Ether price and append to `data/history.json`.
+- Use `npm run history` to replay recent captures, and lean on `docs/usage.md` for extra cues when the CLI feels terse.
+- The `tests/format.test.ts` script keeps display helpers honest without needing a full test suite, so I can run it whenever the formatter gets fiddly.
